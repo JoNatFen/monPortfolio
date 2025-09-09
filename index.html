@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <script type="text/javascript">
+        // On attend que le contenu de la page soit complètement chargé
+        document.addEventListener('DOMContentLoaded', () => {
+            // On récupère les éléments HTML par leur ID
+            const ctaButton = document.getElementById('cta-button');
+            const projetsSection = document.getElementById('projets-section');
+            const projetsListe = document.getElementById('projets-liste');
+
+            // Ceci est une liste simple de mes projets (vous pouvez la modifier !)
+            const projets = [
+                "Création d'un site web simple pour présenter une entreprise.",
+                "Un portfolio personnel pour présenter mes compétences et mes projets.",
+                "Une application web simple qui affiche la météo d'une ville donnée.",
+                "Un mini-jeu en JavaScript."
+            ];
+
+            // Fonction pour afficher les projets
+            function afficherProjets() {
+                // je m'assure que la liste est vide avant de la remplir
+                projetsListe.innerHTML = '';
+                // Pour chaque projet dans notre liste "projets"...
+                projets.forEach(projet => {
+                    // ...on crée un élément de liste (<li>)
+                    const listItem = document.createElement('li');
+                    // ...on met le texte du projet à l'intérieur de l'élément <li>
+                    listItem.textContent = projet;
+                    // ...et j'ajoute à la liste ordonnée (<ol>)
+                    projetsListe.appendChild(listItem);
+                });
+            }
+
+            // Gère le clic sur le bouton "Voir mes projets"
+            ctaButton.addEventListener('click', (e) => {
+                // Empêche le comportement par défaut du lien (le chargement d'une nouvelle page)
+                e.preventDefault();
+                // Affiche la section des projets en changeant le style de "display"
+                projetsSection.style.display = 'flex';
+                // Appelle la fonction pour remplir et afficher la liste des projets
+                afficherProjets();
+                // Fait défiler la page jusqu'à la section des projets
+                projetsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+    <!-- La section des projets -->
+    <section id="projets-section" class="projets-section">
+        <!-- La liste des projets sera affichée ici -->
+        <ol id="projets-liste" class="projets-liste">
+        </ol>
+    </section>
+        <header class="header">
+        <div class="logo">FENANGNA BEMON <span>  <br>Jonathan Nathanaël</span></div>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">À propos</a>
+            <a href="projets.html">Projets</a>
+            <a href="competences.html">Compétences</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main class="main-section">
+        <div class="text-content">
+            <h1 class="main-heading">
+                Je suis <span>Jonathan</span>, Développeur en devenir passionné par le web et le design !
+            </h1>
+            <a href="#" id="cta-button" class="cta-button">Voir mes projets</a>
+        </div>
+        <div class="illustration">
+            <img src="images/image 1.jpg" alt="Illustration de développement web">
+        </div>
+    </main> 
+    
+</body>
+</html>

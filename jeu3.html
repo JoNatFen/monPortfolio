@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Jeu de cercle</title>
+</head>
+<body>
+     <h1>Cliquer sur le Cercle</h1>
+    <p id="message">Cliquez sur le bouton "Let's go" pour commencer !</p>
+    <button id="bouton-marche" type="button">let's go</button>
+
+    <script type="text/javascript">
+         // Les éléments du DOM
+        const message = document.getElementById('message');
+        const boutonMarche = document.getElementById('bouton-marche');
+        let cercle;
+
+        let startTime;
+        let tempsReaction;
+        function afficherCercle() {
+            cercle = document.createElement('div');
+            cercle.className = 'cercle-a-attraper';
+            document.body.appendChild(cercle);
+
+            const largeurMax = window.innerWidth - 80;
+            const hauteurMax = window.innerHeight - 80;
+            const x = Math.floor(Math.random() * largeurMax);
+            const y = Math.floor(Math.random() * hauteurMax);
+            
+            cercle.style.left = x + 'px';
+            cercle.style.top = y + 'px';
+            
+            cercle.addEventListener('click', attraperCercle);
+            
+            startTime = Date.now();
+        }
+                function attraperCercle() {
+            tempsReaction = Date.now() - startTime;
+            
+            message.textContent = `Bravo ! Votre temps de réaction est de ${tempsReaction} ms.`;
+            
+            cercle.remove();
+            
+            setTimeout(afficherCercle, Math.random() * 2000 + 500); 
+        }
+        
+        boutonMarche.addEventListener('click', () => {
+            boutonMarche.style.display = 'none'; 
+            message.textContent = "Attendez que le cercle apparaisse...";
+            setTimeout(afficherCercle, Math.random() * 2000 + 1000); 
+        });
+
+    </script>   
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un mini-jeu interactif en JavaScript</title>
+</head>
+<body>
+    <h1>Calcul de chaîne de caractères</h1>
+    
+    <label for="laChaine">Saisissez votre chaîne de caractères :</label>
+    <input type="text" id="laChaine">
+    
+    <button id="valider">Valider</button>
+    
+    <p>La longueur de la chaîne est : <span id="longueur"></span></p>
+    <p>Les trois premiers caractères sont : <span id="troisCaractère"></span></p>
+
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', () => {
+            const champSaisie = document.getElementById('laChaine');
+            const boutonValider = document.getElementById('valider');
+            const affichageLongueur = document.getElementById('longueur');
+            const affichageSousChaine = document.getElementById('troisCaractère');
+        
+            boutonValider.addEventListener('click', () => {
+                const chaine = champSaisie.value;
+                
+                // Calcule la longueur de la chaîne
+                const longueur = chaine.length;
+                affichageLongueur.textContent = longueur;
+        
+                // Extrait les trois premiers caractères
+                const sousChaine = chaine.substring(0, 3);
+                affichageSousChaine.textContent = sousChaine;
+            });
+        });
+    </script>
+</body>
+</html>

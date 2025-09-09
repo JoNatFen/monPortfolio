@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Jeu</title>
+</head>
+<body>
+    <h1>Jeu pour deviner un noubre géneré</h1>
+    <p>Cliquez sur ici pour lancer le jeu. Le but est de deviner un nombre entre 1 et 100.</p>
+    <button onclick="lancerLeJeu()">Lancer le jeu</button>
+
+    <script type="text/javascript">
+function lancerLeJeu() {
+  // 1. On génère un nombre secret aléatoire entre 1 et 100
+  const nombreSecret = Math.floor(Math.random() * 100) + 1;
+  let supposition; // Cette variable stockera la supposition de l'utilisateur.
+  do {
+    supposition = parseInt(prompt("Devinez le nombre (entre 1 et 100) :"), 10);
+
+    // 4. On compare la supposition au nombre secret
+    if (supposition > nombreSecret) {
+      alert("Le nombre est plus petit !");
+    } else if (supposition < nombreSecret) {
+      alert("Le nombre est plus grand !");
+    }
+
+  } while (supposition !== nombreSecret); // La boucle s'arrête ici si la supposition est correcte.
+
+  // 5. La supposition est correcte
+  alert("Bravo ! Vous avez trouvé le nombre secret : " + nombreSecret);
+}
+</script>
+</body>
+</html>
